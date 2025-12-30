@@ -1,0 +1,18 @@
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "./index.css";
+import App from "./App.tsx";
+import { Provider } from "react-redux";
+import { makeStore, setStore } from "./store/store";
+const store = makeStore();
+setStore(store);
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <Provider store={store}>
+      <App />
+    </Provider>
+  </StrictMode>
+);
+
+// what  is strictMode and what is provider   
+// provider used to provide the store components to all components to move all over the app store  ={store}
